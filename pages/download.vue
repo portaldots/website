@@ -80,7 +80,7 @@
           <section class="download-infos__col">
             <h2 class="download-infos__col__heading font-bold">動作環境</h2>
             <p class="download-infos__col__paragraph">
-              PHP 8.0以上、MySQL 5.7以上が動作するウェブサーバーが必要です。
+              PHP 8.3以上、MySQL 5.7以上が動作するウェブサーバーが必要です。
             </p>
           </section>
           <section class="download-infos__col">
