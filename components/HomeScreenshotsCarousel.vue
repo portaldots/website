@@ -80,15 +80,15 @@ export default {
     }
   }
 
-  /deep/ .VueCarousel-dot-container {
+  ::v-deep .VueCarousel-dot-container {
     margin-top: 10px !important;
   }
 
-  /deep/ .VueCarousel-pagination {
+  ::v-deep .VueCarousel-pagination {
     position: absolute;
   }
 
-  /deep/ .VueCarousel-dot {
+  ::v-deep .VueCarousel-dot {
     margin: 0 !important;
   }
 }
