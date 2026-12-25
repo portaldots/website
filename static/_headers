@@ -2,4 +2,4 @@ https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 
 /_nuxt/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600
