@@ -1,3 +1,6 @@
+# Normalize /download to /download/ with permanent 308
+/download /download/ 308
+
 # Legacy /docs/ redirects migrated from vercel.json (served natively by Workers Static Assets)
 /docs/ https://docs.portaldots.com/ 308
 /docs/getting-started/ https://docs.portaldots.com/features/list 308
