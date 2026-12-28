@@ -27,7 +27,7 @@ export default {
         src: 'https://analytics.soji.dev/a.js',
         defer: true,
         'data-site': '3',
-        'data-endpoint': 'https://analytics.soji.dev/matomo.php',
+        'data-endpoint': 'https://analytics.soji.dev/e',
       },
     ],
   },

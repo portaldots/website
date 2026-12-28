@@ -216,28 +216,34 @@ export default {
       if (typeof window === 'undefined') {
         return
       }
-      const endpoint = 'https://analytics.soji.dev/matomo.php'
-      const params = new URLSearchParams({
-        idsite: '3',
-        rec: '1',
-        send_image: '0',
-        e_c: 'Downloads',
-        e_a: 'Download Release Zip',
-        e_n: `v${this.latestReleaseInfo.version}`,
+      const endpoint = 'https://analytics.soji.dev/e'
+      const downloadUrl =
+        this.latestReleaseInfo && this.latestReleaseInfo.browser_download_url
+      const payload = {
+        site: 3,
+        type: 'download',
         url: window.location.href,
-      })
-      if (document.title) {
-        params.set('action_name', document.title)
       }
-      const body = params.toString()
-      const contentType = 'application/x-www-form-urlencoded;charset=UTF-8'
+      if (downloadUrl) {
+        payload.targetUrl = downloadUrl
+      }
+      if (document.title) {
+        payload.title = document.title
+      }
+      const body = JSON.stringify(payload)
+      const contentType = 'text/plain;charset=UTF-8'
 
       try {
-        if (
-          typeof fetch === 'function' &&
-          typeof Request !== 'undefined' &&
-          'keepalive' in Request.prototype
-        ) {
+        if (navigator.sendBeacon) {
+          const beaconBody =
+            typeof Blob === 'function'
+              ? new Blob([body], { type: contentType })
+              : body
+          if (navigator.sendBeacon(endpoint, beaconBody)) {
+            return
+          }
+        }
+        if (typeof fetch === 'function') {
           fetch(endpoint, {
             method: 'POST',
             body,
@@ -245,13 +251,6 @@ export default {
             keepalive: true,
             credentials: 'omit',
           }).catch(() => {})
-          return
-        }
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(
-            endpoint,
-            new Blob([body], { type: contentType })
-          )
         }
       } catch (_err) {
         // Ignore analytics delivery failures so downloads are never blocked.
