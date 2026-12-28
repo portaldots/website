@@ -216,7 +216,7 @@ export default {
       if (typeof window === 'undefined') {
         return
       }
-      const endpoint = 'https://matomo.soji.dev/matomo.php'
+      const endpoint = 'https://analytics.soji.dev/matomo.php'
       const params = new URLSearchParams({
         idsite: '3',
         rec: '1',
