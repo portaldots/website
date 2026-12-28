@@ -213,12 +213,49 @@ export default {
       return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
     },
     onClickDownload() {
-      window._paq.push([
-        'trackEvent',
-        'Downloads',
-        'Download Release Zip',
-        `v${this.latestReleaseInfo.version}`,
-      ])
+      if (typeof window === 'undefined') {
+        return
+      }
+      const endpoint = 'https://matomo.soji.dev/matomo.php'
+      const params = new URLSearchParams({
+        idsite: '3',
+        rec: '1',
+        send_image: '0',
+        e_c: 'Downloads',
+        e_a: 'Download Release Zip',
+        e_n: `v${this.latestReleaseInfo.version}`,
+        url: window.location.href,
+      })
+      if (document.title) {
+        params.set('action_name', document.title)
+      }
+      const body = params.toString()
+      const contentType = 'application/x-www-form-urlencoded;charset=UTF-8'
+
+      try {
+        if (
+          typeof fetch === 'function' &&
+          typeof Request !== 'undefined' &&
+          'keepalive' in Request.prototype
+        ) {
+          fetch(endpoint, {
+            method: 'POST',
+            body,
+            headers: { 'Content-Type': contentType },
+            keepalive: true,
+            credentials: 'omit',
+          }).catch(() => {})
+          return
+        }
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(
+            endpoint,
+            new Blob([body], { type: contentType })
+          )
+        }
+      } catch (_err) {
+        // Ignore analytics delivery failures so downloads are never blocked.
+      }
     },
   },
 }

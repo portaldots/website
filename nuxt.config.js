@@ -22,6 +22,14 @@ export default {
         content: '',
       },
     ],
+    script: [
+      {
+        src: 'https://matomo.soji.dev/a.js',
+        defer: true,
+        'data-site': '3',
+        'data-endpoint': 'https://matomo.soji.dev/matomo.php',
+      },
+    ],
   },
   /*
    ** Customize the progress-bar color
@@ -37,11 +45,7 @@ export default {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [
-    '~/plugins/fontawesome.js',
-    { src: '~/plugins/vue-matomo.js', ssr: false },
-    '~/plugins/vue-scrollactive.js',
-  ],
+  plugins: ['~/plugins/fontawesome.js', '~/plugins/vue-scrollactive.js'],
   /*
    ** Nuxt.js dev-modules
    */
