@@ -4,7 +4,13 @@
       <div class="app-footer__content">
         <div class="grid grid-cols-1 md:grid-cols-3 items-center">
           <div>© PortalDots Dev Team</div>
-          <div></div>
+          <div>
+            <nav class="app-footer__nav" aria-label="フッターメニュー">
+              <nuxt-link to="/privacy/" class="app-footer__nav__link">
+                プライバシーポリシー
+              </nuxt-link>
+            </nav>
+          </div>
           <div>
             <ul class="app-footer__social" aria-label="ソーシャルメディア">
               <li class="app-footer__social__listitem">
@@ -69,6 +75,29 @@ export default {
   &__content {
     padding-top: $spacing-lg;
     padding-bottom: $spacing-lg;
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: center;
+
+    @media screen and (max-width: 767px) {
+      margin-top: $spacing-sm;
+    }
+
+    &__link {
+      display: inline-block;
+      padding: $spacing-sm $spacing-md;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: 0.3s ease all;
+
+      &:hover {
+        opacity: 0.75;
+        text-decoration: underline;
+      }
+    }
   }
 
   &__social {
